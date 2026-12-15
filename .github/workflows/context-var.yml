@@ -9,9 +9,9 @@ jobs:
     steps:
       - name: "Checking context variable"
         run: |
-          echo "Repo Name ${{ github.repository }}"
-          echo "Repo Name ${{ github.workflow }}"
-          echo "Repo Name ${{ github.triggering_actor }}"
+          echo "Repository Name ${{ github.repository }}"
+          echo "workflow Name ${{ github.workflow }}"
+          echo "Triggerd By ${{ github.triggering_actor }}"
     
 
     

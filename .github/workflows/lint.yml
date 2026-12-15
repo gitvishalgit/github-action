@@ -1,0 +1,15 @@
+# The Goal for linter is to check whether python code syntax, speling, format, indentation is correct or not.
+name: Linter Test
+on: 
+  push: 
+    paths: "*.py"
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      # This will automatically clone the code from the current branch (main) into the runner
+      - name: checkout/clone the code
+        uses: actions/checkout@v7
+        # this step will install the linting tool
+      - name: Install the linter
+        run: pip install ruff # ruff python linter to check code 

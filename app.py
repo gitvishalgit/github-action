@@ -1,4 +1,5 @@
 # this code is from https://github.com/gitvishalgit/github-action/edit/main
+# The Flask app
 from flask import Flask, render_template
 app = Flask(__name__)
 

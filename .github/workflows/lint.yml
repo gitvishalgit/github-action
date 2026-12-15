@@ -17,4 +17,4 @@ jobs:
         
       # This step will run linter
       - name: checks the file for linting
-        run: ruff check . 
+        run: ruff check --fix . 

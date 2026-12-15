@@ -10,6 +10,12 @@ jobs:
       # This will automatically clone the code from the current branch (main) into the runner
       - name: checkout/clone the code
         uses: actions/checkout@v7
+
+      # This step will install python
+      - name: Set up python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
         
         # this step will install the linting tool
       - name: Install the linter

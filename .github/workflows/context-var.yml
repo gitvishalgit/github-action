@@ -1,0 +1,17 @@
+name: Testing context variable
+on:
+  workflow_dispatch:
+env: 
+  cloud: google
+jobs:
+  text-context-varible:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checking context variable"
+        run: |
+          echo "Repo Name ${{ github.repository }}"
+          echo "Repo Name ${{ github.workflow }}"
+          echo "Repo Name ${{ github.triggering_actor }}"
+    
+
+    

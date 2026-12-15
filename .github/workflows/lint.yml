@@ -4,12 +4,17 @@ on:
   push: 
     paths: "*.py"
 jobs:
-  code:
+  code-linting:
     runs-on: ubuntu-latest
     steps:
       # This will automatically clone the code from the current branch (main) into the runner
       - name: checkout/clone the code
         uses: actions/checkout@v7
+        
         # this step will install the linting tool
       - name: Install the linter
         run: pip install ruff # ruff python linter to check code 
+        
+      # This step will run linter
+      - name: checks the file for linting
+        run: ruff check . 

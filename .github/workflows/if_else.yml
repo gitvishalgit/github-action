@@ -1,0 +1,17 @@
+name: if-else-condition
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check branch
+        run: |
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            echo "Production branch"
+          if [ "$GITHUB_REF_NAME" = "dev" ]; then
+            echo "Development branch"
+          else
+            echo "Not production not development branch"
+          fi
+  

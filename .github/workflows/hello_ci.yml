@@ -1,0 +1,18 @@
+name: Main CI and CD Pipeline
+
+on:
+  workflow_dispatch: 
+
+jobs:
+  # Job 1: Standard CI job
+  hello-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hello CI Step
+        run: echo "Hello CI! Running tests and lint checks..."
+
+  # Job 2: Calls the second CD workflow file after hello-ci succeeds
+  call-cd-workflow:
+    needs: hello-ci
+    uses: ./.github/workflows/cd_deploy.yml
+    secrets: inherit

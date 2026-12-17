@@ -15,4 +15,6 @@ jobs:
   call-cd-workflow:
     needs: hello-ci
     uses: ./.github/workflows/cd_deploy.yml
+    with:
+      deploy-env: 'production'
     secrets: inherit

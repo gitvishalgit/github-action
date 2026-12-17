@@ -2,11 +2,7 @@ name: Reusable CD Workflow
 
 on:
   workflow_call:
-    inputs:
-      deploy-env:
-        description: 'Target deployment environment'
-        required: true
-        type: string
+    
 
 jobs:
   deploy:
@@ -15,5 +11,5 @@ jobs:
       - name: Hello CD Step
         run: |
           echo "Hello CD! Starting deployment..."
-          echo "Deploying to environment: ${{ inputs.deploy-env }}"
+          
         

@@ -1,0 +1,14 @@
+name: Reusable CD Workflow
+
+on:
+  workflow_call:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hello CD Step
+        run: |
+          echo "Hello CD! Starting deployment..."
+          echo "Deploying to environment: ${{ inputs.deploy-env }}"
+        
